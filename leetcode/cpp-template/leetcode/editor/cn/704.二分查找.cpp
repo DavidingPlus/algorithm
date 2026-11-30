@@ -8,24 +8,24 @@
 #include "../common/ListNode.h"
 #include "../common/TreeNode.h"
 
+
 // @lc code=start
-
-
-
 
 class Solution
 {
 
 public:
 
-    // 升序数组
+    // 有序数组才能使用二分。
     int search(std::vector<int> &nums, int target)
     {
-        // 目前已习惯使用闭区间
+        // 固定一种区间，跟着 labuladong 的教程来，双端关闭的区间。
         int left = 0, right = nums.size() - 1;
+
         while (left <= right)
         {
             int mid = left + (right - left) / 2;
+
             if (target == nums[mid])
             {
                 return mid;
@@ -39,6 +39,7 @@ public:
                 left = mid + 1;
             }
         }
+
 
         return -1;
     }
