@@ -8,34 +8,43 @@
 #include "../common/ListNode.h"
 #include "../common/TreeNode.h"
 
+
 // @lc code=start
 
+class Solution
+{
 
-class Solution {
 public:
-    bool searchMatrix(std::vector<std::vector<int>>& matrix, int target) {
-        // 框架是二分查找
+
+    // 通过一维坐标访问二维坐标的数组。
+
+    bool searchMatrix(std::vector<std::vector<int>> &matrix, int target)
+    {
         int left = 0, right = matrix.size() * matrix[0].size() - 1;
 
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
+        while (left <= right)
+        {
+            int mid = left + (right - left >> 1), val = at(matrix, mid);
 
-            if (target == at(matrix, mid))
+            if (val == target)
+            {
                 return true;
-            else if (at(matrix, mid) > target)
+            }
+            else if (val > target)
+            {
                 right = mid - 1;
-            else if (at(matrix, mid) < target)
-                left = mid + 1;
+            }
+            else
+            {
+                left = 1 + mid;
+            }
         }
+
+
         return false;
     }
 
-    // 为了减少时间复杂度，我们通过一维坐标访问二维坐标的数组
-    int at(std::vector<std::vector<int>>& matrix, int index) {
-        int x = index / matrix[0].size(), y = index % matrix[0].size();
-
-        return matrix[x][y];
-    }
+    int at(const std::vector<std::vector<int>> &matrix, int index) { return matrix[index / matrix[0].size()][index % matrix[0].size()]; }
 };
 // @lc code=end
 
