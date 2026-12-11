@@ -8,6 +8,7 @@
 #include "../common/ListNode.h"
 #include "../common/TreeNode.h"
 
+
 // @lc code=start
 
 class Solution
@@ -26,7 +27,7 @@ public:
         // 沿主对角线做镜像对称。
         for (int i = 0; i < n; ++i)
         {
-            for (int j = 1 + i; j < n; ++j) std::swap(matrix[i][j], matrix[j][i]);
+            for (int j = 0; j < i; ++j) std::swap(matrix[i][j], matrix[j][i]);
         }
 
         // 每行做翻转。
