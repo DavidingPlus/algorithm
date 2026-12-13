@@ -56,7 +56,7 @@ private:
     {
         TrieNode *node = m_root;
 
-        for (char ch : text)
+        for (auto &ch : text)
         {
             int index = ch - 'a';
 
