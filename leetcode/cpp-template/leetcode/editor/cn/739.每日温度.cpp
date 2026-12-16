@@ -8,23 +8,33 @@
 #include "../common/ListNode.h"
 #include "../common/TreeNode.h"
 
+
 // @lc code=start
 
+class Solution
+{
 
-class Solution {
 public:
-    std::vector<int> dailyTemperatures(std::vector<int>& temperatures) {
-        // 单调栈，只不过这一次栈里面存入的是下标
-        std::stack<int> s;
-        std::vector<int> res(temperatures.size());
 
-        for (int i = temperatures.size() - 1; i >= 0; --i) {
-            while (false == s.empty() && temperatures[i] >= temperatures[s.top()])
-                s.pop();
+    // 单调栈模板。
 
-            res[i] = s.empty() ? 0 : s.top() - i;
-            s.push(i);
+    std::vector<int> dailyTemperatures(std::vector<int> &temperatures)
+    {
+        int n = temperatures.size();
+        std::vector<int> res(n, 0);
+
+        std::stack<int> st;
+
+        for (int i = n - 1; i >= 0; --i)
+        {
+            while (!st.empty() && temperatures[i] >= temperatures[st.top()]) st.pop();
+
+            res[i] = st.empty() ? 0 : st.top() - i;
+
+            st.push(i);
         }
+
+
         return res;
     }
 };
