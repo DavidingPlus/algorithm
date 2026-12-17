@@ -47,7 +47,7 @@ public:
             res = std::max(res, (right - left) * std::min(height[left], height[right]));
 
             // 等高时选择移动右边；本轮面积已记录，排除旧边界不会漏掉更优答案。
-            height[left] < height[right] ? ++left : --right;
+            height[left] > height[right] ? --right : ++left;
         }
 
 
