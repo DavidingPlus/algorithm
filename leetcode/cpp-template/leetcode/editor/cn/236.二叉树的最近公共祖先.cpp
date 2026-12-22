@@ -1,17 +1,17 @@
 /*
  * @lc app=leetcode.cn id=236 lang=cpp
+ * @lcpr version=30404
  *
  * [236] 二叉树的最近公共祖先
  */
 
-
 #include "../common/globalmacros.h"
 #include "../common/ListNode.h"
 #include "../common/TreeNode.h"
+#include "../common/Node.h"
 
 
 // @lc code=start
-
 /**
  * Definition for a binary tree node.
  * struct TreeNode {
@@ -21,67 +21,32 @@
  *     TreeNode(int x) : val(x), left(NULL), right(NULL) {}
  * };
  */
-
-
 class Solution
 {
 
 public:
 
+    // 思路见 236.二叉树的最近公共祖先.md
     TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q)
     {
+        if (!root) return nullptr;
+        if (root == p || root == q) return root;
+
+        TreeNode *left = lowestCommonAncestor(root->left, p, q), *right = lowestCommonAncestor(root->right, p, q);
+
+        if (!left && !right)
+        {
+            return nullptr;
+        }
+        else if (!left || !right)
+        {
+            return left ? left : right;
+        }
+        else
+        {
+            return root;
+        }
     }
-
-    // TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q)
-    // {
-    //     std::vector<TreeNode *> pp, qp;
-
-    //     // 拿到路径
-    //     find(root, p->val, pp);
-    //     find(root, q->val, qp);
-
-    //     // 从头开始比较
-    //     int i = 0;
-    //     while (1)
-    //     {
-    //         // 满足条件才能继续
-    //         if (pp[i]->val == qp[i]->val &&
-    //             i < pp.size() - 1 && i < qp.size() - 1 && pp[i + 1] == qp[i + 1])
-    //         {
-    //             ++i;
-    //             continue;
-    //         }
-    //         break;
-    //     }
-
-    //     return pp[i];
-    // }
-
-    // // 遍历找到某个节点，然后得到路径
-    // // 将问题转化为子问题和遍历相加的思路。。。
-    // TreeNode *find(TreeNode *root, int target, std::vector<TreeNode *> &path)
-    // {
-    //     if (nullptr == root)
-    //         return nullptr;
-
-    //     path.push_back(root);
-
-    //     if (target == root->val)
-    //         return root;
-
-    //     // 这个函数需要一个返回值，如果为真代表在左边找到了，不需要去右边了
-    //     TreeNode *leftRes = find(root->left, target, path);
-    //     if (leftRes)
-    //         return leftRes;
-
-    //     TreeNode *rightRes = find(root->right, target, path);
-    //     if (rightRes)
-    //         return rightRes;
-
-    //     path.pop_back();
-
-    //     return nullptr;
-    // }
 };
 // @lc code=end
 
@@ -91,3 +56,19 @@ int main()
     Solution solution;
     // your test code here
 }
+
+
+/*
+// @lcpr case=start
+// [3,5,1,6,2,0,8,null,null,7,4]\n5\n1\n
+// @lcpr case=end
+
+// @lcpr case=start
+// [3,5,1,6,2,0,8,null,null,7,4]\n5\n4\n
+// @lcpr case=end
+
+// @lcpr case=start
+// [1,2]\n1\n2\n
+// @lcpr case=end
+
+ */
