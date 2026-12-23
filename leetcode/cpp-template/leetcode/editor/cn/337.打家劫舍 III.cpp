@@ -31,25 +31,28 @@ public:
     int rob(TreeNode *root)
     {
         if (!root) return 0;
-        if (memo.count(root)) return memo[root];
 
-        int res = 0;
-        // 分为偷 root 和不偷 root 两种情况。
-        res = std::max(res,
+        if (memo.count(root))
+        {
+            return memo[root];
+        }
+        else
+        {
+            // 相当于：
+            // memo[root] = std::max(...);
+            // return memo[root];
+            // C/C++ 中赋值也是一个表达式，其结果为赋值后的值。C++ 的内置赋值表达式还返回指向左操作数的左值，因此这里可以在更新备忘录的同时直接返回计算结果。
+            return memo[root] = std::max(
+                       rob(root->left) + rob(root->right),
                        root->val +
                            (root->left ? rob(root->left->left) + rob(root->left->right) : 0) +
-                           (root->right ? rob(root->right->left) + rob(root->right->right) : 0));
-
-        res = std::max(res, rob(root->left) + rob(root->right));
-
-        memo[root] = res;
-
-
-        return res;
+                           (root->right ? rob(root->right->left) + rob(root->right->right) : 0) //
+                   );
+        }
     }
 
 
-    // 增加备忘录 memo。
+    // 使用备忘录 memo。
     std::unordered_map<TreeNode *, int> memo;
 };
 // @lc code=end

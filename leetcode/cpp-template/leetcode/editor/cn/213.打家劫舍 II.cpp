@@ -17,38 +17,36 @@ class Solution
 
 public:
 
-    // 在 198 题的基础上继续考虑。
     int rob(std::vector<int> &nums)
     {
-        // 题目要求首尾不能同时抢，那只有三种情况，一是首抢尾不抢，二是尾抢首不抢，三是首部尾部都不抢。
-        // 对于这三种情况，各自能任意抢夺的区间就会发生改变，比如首抢尾不抢，可以开始抢夺的起点就是第三间房子，终点就是倒数第二间房子，其他同理，因此维护一个工具函数，用于计算任意区间的 dp 值即可。
-        int res = 0, n = nums.size();
+        int n = nums.size();
 
-        res = std::max(res, nums[0] + dp(nums, 2, n - 2));
-        res = std::max(res, nums[n - 1] + dp(nums, 1, n - 3));
-        res = std::max(res, dp(nums, 1, n - 2));
-
-
-        return res;
+        // 收尾相连，那对于收尾房屋，有三种情况。偷首不偷尾，偷尾不偷首，不偷首不偷尾。
+        return std::max(
+            {
+                nums[0] + rob(nums, 2, n - 2),
+                nums[n - 1] + rob(nums, 1, n - 3),
+                rob(nums, 1, n - 2) //
+            });
     }
 
-    // 计算 [left, right] 中能够抢到的最大值（即 198 题）。
-    int dp(const std::vector<int> &nums, int left, int right)
+    // 偷指定 [left, right] 中的房屋能获得的最大金额，即 198 题的板子。
+    int rob(const std::vector<int> &nums, int left, int right)
     {
-        // 如果 left > right，需要特判，否则会返回 dp_i_minus_1，但其实这时什么也偷不到。
+        // 防止越界。
         if (left > right) return 0;
 
-        int dp_i_minus_2 = 0, dp_i_minus_1 = nums[left];
+        // nums 中 [left, right] 的下标对应到 dp 中是 [1 + left, 1 + right]，当然 dp 还有一个虚拟头 dp[left]，前面的都是占位，因为不想麻烦的下标换算，所以直接开整个数组的长度的了。
+        std::vector<int> dp(1 + nums.size(), 0);
 
-        for (int i = 1 + left; i <= right; ++i)
+        for (int i = 1 + left; i <= 1 + right; ++i)
         {
-            int dp_i = std::max(nums[i] + dp_i_minus_2, dp_i_minus_1);
-            dp_i_minus_2 = dp_i_minus_1;
-            dp_i_minus_1 = dp_i;
+            dp[i] = std::max(dp[i - 1],
+                             nums[i - 1] + (i - 2 >= left ? dp[i - 2] : 0));
         }
 
 
-        return dp_i_minus_1;
+        return dp[1 + right];
     }
 };
 // @lc code=end
