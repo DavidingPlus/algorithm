@@ -62,8 +62,11 @@ public:
 
         struct Frame
         {
-            TreeNode *node = nullptr;
-            State state = State::Enter;
+            Frame(TreeNode *node, State state) : node(node), state(state) {}
+
+
+            TreeNode *node;
+            State state;
         };
 
         std::vector<int> res;
